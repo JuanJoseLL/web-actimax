@@ -30,6 +30,9 @@ const appRoutes = new Set([
   "/politicas-devolucion-privacidad/",
   "/mi-plan/",
   "/sitemap.xml",
+  // Ficha creada en Shopify después de la migración (ruta plana, sin identidad
+  // de WordPress): es el destino del antiguo "energy-pack-black-friday".
+  "/productos/energy-pack-elite/",
   ...CATEGORIAS.map((categoria) => categoria.path),
   ...DEPORTES.map((deporte) => deporte.path),
 ]);

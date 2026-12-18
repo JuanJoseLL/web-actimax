@@ -53,6 +53,16 @@ export interface GuiaUsoPaso {
   momento?: Momento;
 }
 
+/** Video subido a la galería del producto en Shopify (no los de YouTube/Vimeo). */
+export interface ProductVideo {
+  /** MP4 progresivo: se reproduce en todos los navegadores sin librería de HLS. */
+  url: string;
+  /** Fotograma de portada que genera Shopify. */
+  poster: string | null;
+  width: number;
+  height: number;
+}
+
 export interface Product {
   id: string;
   variantId: string | null;
@@ -85,6 +95,8 @@ export interface Product {
   /** Cuándo tomar qué: metafield `custom.guia_uso`. Vacío mientras Operaciones no lo cargue. */
   guiaUso: GuiaUsoPaso[];
   images: string[];
+  /** Videos de la galería, en el orden de Shopify. La ficha los muestra después de las fotos. */
+  videos?: ProductVideo[];
   options: ProductOption[];
   variants: ProductVariant[];
   reviewSummary: ProductReviewSummary | null;

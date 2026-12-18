@@ -181,7 +181,7 @@ async function ProductPageContent({ handle }: { handle: string }) {
           </header>
 
           <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
-            <ImageGallery images={product.images} alt={product.title} />
+            <ImageGallery images={product.images} videos={product.videos} alt={product.title} />
           </div>
 
           <div className="flex flex-col gap-5 lg:col-start-2 lg:row-start-2 lg:pt-6">

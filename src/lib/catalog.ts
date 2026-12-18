@@ -13,6 +13,7 @@ import {
 } from "@/lib/taxonomia";
 import { contenidoDelPack, parseGuiaUso } from "@/lib/pack";
 import { initialProductVariant } from "@/lib/product-variants";
+import { videosDeLaGaleria, type ShopifyMediaNode } from "@/lib/product-videos";
 import { localReviewSummary, shopifyReviewSummary } from "@/lib/reviews";
 
 export * from "@/lib/taxonomia";
@@ -53,6 +54,22 @@ const PRODUCTS_QUERY = /* GraphQL */ `
         images(first: 12) {
           nodes {
             url
+          }
+        }
+        media(first: 20) {
+          nodes {
+            mediaContentType
+            ... on Video {
+              sources {
+                url
+                mimeType
+                width
+                height
+              }
+              previewImage {
+                url
+              }
+            }
           }
         }
         options {
@@ -101,6 +118,8 @@ interface ShopifyProductNode {
   contenido: { value: string } | null;
   guiaUso: { value: string } | null;
   images: { nodes: Array<{ url: string }> };
+  /* `images` no trae los videos de la galería; salen solo por `media`. */
+  media?: { nodes: ShopifyMediaNode[] };
   options: ProductOption[];
   variants: {
     nodes: Array<{
@@ -183,6 +202,7 @@ function mapShopifyProduct(node: ShopifyProductNode): Product {
     contenido,
     guiaUso: parseGuiaUso(node.guiaUso?.value),
     images: node.images.nodes.map((img) => img.url),
+    videos: videosDeLaGaleria(node.media?.nodes ?? []),
     options: node.options,
     variants,
     reviewSummary: shopifyReviewSummary(
